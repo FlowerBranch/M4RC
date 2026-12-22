@@ -1208,7 +1208,7 @@ def visual_geometry(
     *,
     stride: int,
 ) -> dict[str, np.ndarray]:
-    """What the held-out eval saw of one scene, for the multi-view viewer.
+    """What the held-out eval saw of one scene, for the multiview viewer.
 
     Everything is in the stored world frame with distances lifted to metres by
     the scene's track upscaling factor -- the frame and units the prediction

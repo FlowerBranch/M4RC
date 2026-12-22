@@ -1490,7 +1490,7 @@ def evaluate_held_out(
     them.
 
     ``visual_scenes`` names the scored scenes whose plain arm is also written
-    for the multi-view viewer, to ``visual/<scene>.npz`` beside
+    for the multiview viewer, to ``visual/<scene>.npz`` beside
     ``metrics.json`` (see :mod:`arc.training.visual_dump`):
 
     * the reconstruction, both camera sets and the model's own anchors, from

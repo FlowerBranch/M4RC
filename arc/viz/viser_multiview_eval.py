@@ -1,4 +1,4 @@
-"""Multi-view held-out eval viewer: one scene as a trained checkpoint saw it.
+"""Multiview held-out eval viewer: one scene as a trained checkpoint saw it.
 
     python -m arc.viz.viser_multiview_eval <visual npz> [--port 8020]
 

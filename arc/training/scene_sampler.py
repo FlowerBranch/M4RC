@@ -18,7 +18,7 @@ returns the whole 24-frame clip at ``frame_start`` 0, and draws the world
 transform as rotation x then y, each ``U(-15, 15)`` degrees, and scale
 ``U(0.8, 1.5)`` (:1061-1063).  The trainer's ``--min_views 2`` removes the
 single-view mass from a replay, so the default weights here are the five
-multi-view counts, renormalised.  The draw is deliberately NOT bit-for-bit
+multiview counts, renormalised.  The draw is deliberately NOT bit-for-bit
 MVTracker's stream: that stream is per-sample ``RandomState(seed + index)`` with
 the crop and the track selection interleaved, which a replay cannot reproduce
 either (see ``scene_provider``).  What a sampled run shares with a replayed one

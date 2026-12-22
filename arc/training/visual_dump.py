@@ -1,4 +1,4 @@
-"""One held-out scene as the eval saw it, written for the multi-view viewer.
+"""One held-out scene as the eval saw it, written for the multiview viewer.
 
 ``evaluate_held_out`` writes one of these per scene named by
 ``--eval_visual_scenes``, at ``eval/step-<N>/visual/<scene>.npz``, from the

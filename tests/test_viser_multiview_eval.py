@@ -1,4 +1,4 @@
-"""The multi-view eval viewer, built headless on an in-process viser server.
+"""The multiview eval viewer, built headless on an in-process viser server.
 
 No browser: ``build_viewer`` draws a visual dump on a server bound to a free
 loopback port, and the handles it returns are read back.  viser 1.0.30 reports

@@ -1,13 +1,13 @@
-# M4RC: synchronized multi-view 3D point tracking from 4RC
+# M4RC: synchronized multiview 3D point tracking from 4RC
 
-This repository is a fork of [4RC](https://github.com/Luo-Yihang/4RC) that converts the released monocular model to synchronized multi-camera video, trained on synthetic multi-view data only. By default, the only new parameters it trains are the per-instant time-index table; everything else starts from the released weights.
+This repository is a fork of [4RC](https://github.com/Luo-Yihang/4RC) that converts the released monocular model to synchronized multi-camera video, trained on synthetic multiview data only. By default, the only new parameters it trains are the per-instant time-index table; everything else starts from the released weights.
 
 What the fork adds:
 
 - **Per-instant time indices:** frames that share an instant share one index (the `time_index` view key in `arc/models/arc/arc.py`), which selects a row of the learned table `time_index_embedding` in `arc/models/arc/dinov2/vision_transformer.py`.
 - **One merged motion field per instant**, in place of one per image (`--merge_synchronized_slots`; `merge_time_grouped_tokens` in `arc/models/arc/heads/motiondecoder.py`).
 - **Query anchors per camera** (`--query_anchors`): several cameras each own a dense query field, so a point hidden in one camera is anchored in another, and each query is supervised once, from the anchor that fits it best (`build_anchor_correspondences` in `arc/training/sparse_tracking.py`).
-- **The multi-view trainer** `train_temporal_tracking.py`: a detached per-scene Sim(3) fit before the losses (`fit_scene_sim3` in `arc/training/sparse_tracking.py`), then the track loss, the confidence term (`--confidence_weight`) and the point loss (`--point_weight` with `--freeze_mode temporal_tracking_global_attention_geometry`), which reaches 4RC's depth path and camera head; the losses are in `arc/training/losses.py`.
+- **The multiview trainer** `train_temporal_tracking.py`: a detached per-scene Sim(3) fit before the losses (`fit_scene_sim3` in `arc/training/sparse_tracking.py`), then the track loss, the confidence term (`--confidence_weight`) and the point loss (`--point_weight` with `--freeze_mode temporal_tracking_global_attention_geometry`), which reaches 4RC's depth path and camera head; the losses are in `arc/training/losses.py`.
 - **The scene-pool sampler** (`--scene_pool`, `arc/training/scene_sampler.py`): draws scenes, view sets and world transforms from a packed pool instead of replaying a fixed sample list (`--manifest`).
 
 Upstream's installation, inference and evaluation instructions below still describe the base 4RC model.
